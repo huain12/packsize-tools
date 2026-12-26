@@ -1,0 +1,54 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and prepare site
+        run: |
+          set -e
+          rm -rf /tmp/extracted /tmp/_site
+          mkdir -p /tmp/extracted /tmp/_site
+          unzip -q packsize-tools.zip -d /tmp/extracted
+          echo "Extracted files:"
+          find /tmp/extracted -type f | sort
+          if [ -f /tmp/extracted/index.html ]; then
+            cp -a /tmp/extracted/. /tmp/_site/
+          else
+            INDEX=$(find /tmp/extracted -maxdepth 3 -name index.html -print -quit)
+            if [ -n "$INDEX" ]; then
+              cp -a "$(dirname "$INDEX")/." /tmp/_site/
+            else
+              cp -a /tmp/extracted/. /tmp/_site/
+            fi
+          fi
+          ls -la /tmp/_site
+      - name: Commit extracted files to repository
+        run: |
+          rsync -a --exclude='.github' --exclude='packsize-tools.zip' /tmp/_site/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract packsize-tools.zip for GitHub Pages" && git push; fi
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/_site
+      - id: deployment
+        uses: actions/deploy-pages@v4
