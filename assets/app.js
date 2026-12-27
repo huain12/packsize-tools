@@ -26,3 +26,23 @@ if(typeof document!=='undefined'){
   document.querySelector('#download-svg').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lastSvg],{type:'image/svg+xml'}));a.download=tool+'-template.svg';a.click();URL.revokeObjectURL(a.href)};
   document.querySelector('#print').onclick=()=>window.print();run()}
 }
+
+/* Adsterra ads (huain12.github.io, approved) */
+if(typeof document!=='undefined'){(function(){
+var slots=[].slice.call(document.querySelectorAll('[data-ad-slot],.ad-slot,.ad-placeholder'));
+slots=slots.filter(function(s,i){return slots.indexOf(s)===i});
+if(!slots.length){var d=document.createElement('div');d.setAttribute('data-ad-slot','auto');var f=document.querySelector('footer');if(f&&f.parentNode)f.parentNode.insertBefore(d,f);else document.body.appendChild(d);slots=[d]}
+function prep(s){s.innerHTML='';s.style.border='none';s.style.background='transparent';s.style.textAlign='center';s.style.overflow='hidden';s.style.minHeight='0';s.style.padding='0';return s}
+var queue=[];
+function banner(slot,key,w,h){queue.push(function(next){prep(slot);window.atOptions={key:key,format:'iframe',height:h,width:w,params:{}};var sc=document.createElement('script');sc.setAttribute('data-cfasync','false');sc.src='https://bauval.org/22/'+key;sc.onload=sc.onerror=next;slot.appendChild(sc)})}
+function nativeAd(slot){prep(slot);var c=document.createElement('div');c.id='container-9258b3788e7aa8e4cb4f137ccf185dfb';slot.appendChild(c);var sc=document.createElement('script');sc.async=true;sc.setAttribute('data-cfasync','false');sc.src='https://bauval.org/21/9258b3788e7aa8e4cb4f137ccf185dfb';slot.appendChild(sc)}
+slots.forEach(function(slot,i){
+ if(i===0&&window.innerWidth>=760)banner(slot,'6755d3ffc65410494851128eed08e20b',728,90);
+ else if(i===0)nativeAd(slot);
+ else if(i===1)banner(slot,'be7ffe4332e1e87ba5976d1004d75a06',300,250);
+ else if(window.innerWidth>=760)banner(slot,'6755d3ffc65410494851128eed08e20b',728,90);
+ else prep(slot).style.display='none';
+});
+(function run(){var fn=queue.shift();if(fn)fn(run)})();
+var sb=document.createElement('script');sb.setAttribute('data-cfasync','false');sb.src='https://bauval.org/14/88e8881042755d8248bdf68f71172ccb';document.body.appendChild(sb);
+})()}
