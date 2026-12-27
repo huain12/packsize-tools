@@ -36,7 +36,7 @@ jobs:
               cp -a /tmp/extracted/. /tmp/_site/
             fi
           fi
-          rsync -a --exclude='.github' --exclude='packsize-tools.zip' --exclude='.git' ./ /tmp/_site/          ls -la /tmp/_site
+          cp -a index.html assets google23948f65908bc3e6.html BingSiteAuth.xml /tmp/_site/ && cp -a assets/. /tmp/_site/assets/          ls -la /tmp/_site
       - name: Commit extracted files to repository
         run: |
           rsync -a --exclude='.github' --exclude='packsize-tools.zip' /tmp/_site/ ./
